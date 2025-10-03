@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OTO spesial</title>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+  <!-- CSS Modern -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      text-align: center;
+    }
+
+    canvas {
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      max-width: 100%;
+      height: auto;
+    }
+
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      width: 200px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #ff6b6b;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4757;
+    }
+
+    #gesture-result {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #ffd32a;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 22px; }
+      #gesture-result { font-size: 18px; }
+      input { width: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Hand Gesture Recognition</h1>
+
+  <video id="video" autoplay style="display:none;"></video>
+  <canvas id="output" width="640" height="480"></canvas>
+
+  <div class="controls">
+    <input id="gestureName" placeholder="Nama gesture..." />
+    <button onclick="saveCurrentGesture()">Save Gesture</button>
+  </div>
+
+  <p id="gesture-result"></p>
+
+  <!-- Script eksternal -->
+  <script src="script.js"></script>
+</body>
+</html>
